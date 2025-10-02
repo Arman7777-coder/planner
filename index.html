@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planner PWA</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#007bff">
+</head>
+<body>
+    <div class="app">
+        <aside class="left-sidebar">
+            <nav class="nav">
+                <ul>
+                    <li class="nav-item active" data-view="today">Today</li>
+                    <li class="nav-item" data-view="upcoming">Upcoming</li>
+                    <li class="nav-item" data-view="projects">Projects</li>
+                    <li class="nav-item" data-view="habits">Habits</li>
+                    <li class="nav-item" data-view="tags">Tags</li>
+                    <li class="nav-item" data-view="settings">Settings</li>
+                </ul>
+            </nav>
+            <div class="profile">
+                <div class="avatar">JD</div>
+                <span>Jane Doe</span>
+            </div>
+        </aside>
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Today's Focus</h1>
+                <p>Tuesday, October 24, 2023</p>
+            </header>
+            <section class="tasks-section">
+                <h2>Tasks</h2>
+                <ul id="task-list"></ul>
+            </section>
+            <section class="events-section">
+                <h2>Upcoming Events</h2>
+                <ul id="events-list"></ul>
+            </section>
+            <section class="habits-section">
+                <h2>Habits / Meetings</h2>
+                <ul id="habits-list"></ul>
+            </section>
+        </main>
+        <aside class="right-sidebar">
+            <section class="quick-add">
+                <h2>Quick Add</h2>
+                <input type="text" id="search-input" placeholder="Search...">
+                <div class="new-task-form">
+                    <input type="text" id="task-title" placeholder="Task Title">
+                    <input type="date" id="task-date">
+                    <input type="time" id="task-time">
+                    <select id="task-project">
+                        <option value="">Select Project</option>
+                        <option value="Echo">Echo</option>
+                        <option value="Aurora">Aurora</option>
+                    </select>
+                    <button id="add-task-btn">Add Task</button>
+                </div>
+            </section>
+            <section class="notes">
+                <h2>Notes</h2>
+                <textarea id="notes-textarea" placeholder="Jot down quick thoughts..."></textarea>
+            </section>
+        </aside>
+    </div>
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/service-worker.js')
+                    .then((registration) => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

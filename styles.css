@@ -1,0 +1,332 @@
+body {
+    font-family: 'Segoe UI Variable', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #f0f0f0 0%, #e0e0e0 100%);
+    color: #202020;
+    overflow: hidden;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+.left-sidebar {
+    width: 280px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 0 20px 20px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.nav ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-item {
+    padding: 16px 12px;
+    cursor: pointer;
+    border-radius: 16px;
+    margin-bottom: 8px;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.nav-item:hover {
+    background: rgba(10, 116, 218, 0.1);
+}
+
+.nav-item.active {
+    background: #0A74DA;
+    color: white;
+    box-shadow: 0 2px 8px rgba(10, 116, 218, 0.3);
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #0A74DA;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 12px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    margin: 16px;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow-y: auto;
+}
+
+.main-header h1 {
+    margin: 0 0 8px 0;
+    color: #202020;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.main-header p {
+    margin: 0 0 24px 0;
+    color: #666;
+    font-size: 16px;
+}
+
+.tasks-section h2, .events-section h2, .habits-section h2 {
+    color: #0A74DA;
+    margin-bottom: 16px;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+#task-list, #events-list, #habits-list {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.task-item, .event-item, .habit-item {
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+
+.task-item:hover, .event-item:hover, .habit-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.task-tag {
+    width: 6px;
+    height: 100%;
+    border-radius: 3px;
+    margin-right: 16px;
+}
+
+.task-tag.red { background: #d13438; }
+.task-tag.orange { background: #ff8c00; }
+.task-tag.blue { background: #0A74DA; }
+
+.task-content {
+    flex: 1;
+}
+
+.task-text {
+    font-weight: 500;
+}
+
+.task-category {
+    color: #666;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.task-time {
+    color: #666;
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.event-progress {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.progress-bar {
+    width: 100px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #0A74DA;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.complete-btn {
+    background: #107c10;
+    color: white;
+}
+
+.complete-btn:hover {
+    background: #0b5a0b;
+}
+
+.delete-btn {
+    background: #d13438;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #a10e11;
+}
+
+.right-sidebar {
+    width: 320px;
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 24px;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.1);
+    border-radius: 20px 0 0 20px;
+    overflow-y: auto;
+}
+
+.quick-add h2, .notes h2 {
+    color: #0A74DA;
+    margin-bottom: 16px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+#search-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    outline: none;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+#search-input:focus {
+    border-color: #0A74DA;
+    box-shadow: 0 0 0 2px rgba(10, 116, 218, 0.2);
+}
+
+.new-task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.new-task-form input, .new-task-form select {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.new-task-form input:focus, .new-task-form select:focus {
+    border-color: #0A74DA;
+    box-shadow: 0 0 0 2px rgba(10, 116, 218, 0.2);
+}
+
+.new-task-form input::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+#add-task-btn {
+    padding: 12px;
+    background: #0A74DA;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+#add-task-btn:hover {
+    background: #085ca1;
+    box-shadow: 0 2px 8px rgba(10, 116, 218, 0.3);
+}
+
+#notes-textarea {
+    width: 100%;
+    height: 180px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    resize: vertical;
+    outline: none;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    font-family: inherit;
+}
+
+#notes-textarea:focus {
+    border-color: #0A74DA;
+    box-shadow: 0 0 0 2px rgba(10, 116, 218, 0.2);
+}
+
+#notes-textarea::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+@media (max-width: 1024px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .left-sidebar, .right-sidebar {
+        width: 100%;
+        border-radius: 0;
+        order: -1;
+    }
+
+    .main-content {
+        margin: 0;
+        border-radius: 0;
+    }
+}
